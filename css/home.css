@@ -1,0 +1,484 @@
+/* ====================================== */
+/* HOME.CSS                               */
+/* Styles for the frontpage (index.html)  */
+/* ====================================== */
+
+
+/* ====================================== */
+/* HERO                                   */
+/* Text on the left, photo on the right   */
+/* ====================================== */
+
+.hero {
+    padding-top: 40px;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 15fr) minmax(0, 16fr);
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-title {
+    margin-bottom: 24px;
+
+    font-size: 64px;
+    line-height: 1.08;
+}
+
+.hero-lead {
+    max-width: 40ch;
+    margin-bottom: 32px;
+
+    font-size: 20px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-buttons .btn {
+    min-width: 260px;
+    min-height: 60px;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+
+    border-radius: 20px;
+}
+
+
+/* ====================================== */
+/* PLACE CARDS                            */
+/* Three cards in a row. The whole card   */
+/* is one link to the place page.         */
+/* ====================================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.place-card {
+    display: block;
+    overflow: hidden;
+
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+
+    text-decoration: none;
+
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.place-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 32px var(--glow);
+    transform: translateY(-4px);
+}
+
+
+/* PHOTO */
+
+.place-card-image {
+    position: relative;
+}
+
+.place-card-image img {
+    width: 100%;
+    aspect-ratio: 17 / 10;
+    object-fit: cover;
+}
+
+/* Dark fade at the bottom of the photo */
+.place-card-image::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 50%;
+
+    background: linear-gradient(to bottom, transparent, rgba(21, 21, 31, 0.85));
+}
+
+.district-chip {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    z-index: 1;
+
+    padding: 6px 14px;
+
+    background: rgba(11, 11, 18, 0.8);
+    color: var(--accent);
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+
+/* TEXT */
+
+.place-card-body {
+    padding: 24px;
+}
+
+.place-card-name {
+    margin-bottom: 8px;
+
+    color: var(--accent);
+    font-size: 26px;
+
+    text-shadow: 0 0 18px var(--glow);
+}
+
+.place-card-hook {
+    margin-bottom: 12px;
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.place-card-facts {
+    display: grid;
+    gap: 6px;
+
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+
+    color: var(--mute);
+    font-size: 15px;
+}
+
+.place-card-facts li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.place-card-facts .icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+}
+
+.place-card-link {
+    margin: 0;
+    padding-top: 16px;
+
+    color: var(--accent);
+    border-top: 1px solid var(--line);
+
+    font-weight: 600;
+}
+
+
+/* ====================================== */
+/* NIGHT MAP                              */
+/* Desktop: text and list on the left,    */
+/* map on the right                       */
+/* ====================================== */
+
+.night-map {
+    display: grid;
+    grid-template-columns: minmax(0, 15fr) minmax(0, 16fr);
+    grid-template-areas:
+        "text map"
+        "list map";
+    align-content: center;
+    gap: 0 40px;
+}
+
+.night-map-text {
+    grid-area: text;
+    align-self: end;
+}
+
+.map-box.big {
+    grid-area: map;
+    height: 460px;
+}
+
+.map-list {
+    grid-area: list;
+
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.map-list a {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: 72px;
+    padding-left: 30px;
+
+    text-decoration: none;
+}
+
+/* Neon dot in front of each place */
+.map-list a::before {
+    content: "";
+
+    position: absolute;
+    left: 2px;
+    top: 50%;
+
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+}
+
+.map-list-name {
+    color: var(--accent);
+
+    font-family: "Unbounded", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.map-list a:hover .map-list-name {
+    text-decoration: underline;
+}
+
+.map-list-info {
+    color: var(--mute);
+}
+
+
+/* ====================================== */
+/* NOT SURE WHICH ONE?                    */
+/* ====================================== */
+
+.cta-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 44px 48px;
+
+    background: var(--card);
+    border: 1.5px solid rgba(255, 46, 136, 0.6);
+    border-radius: 20px;
+}
+
+.cta-title {
+    margin-bottom: 8px;
+    font-size: 36px;
+}
+
+.cta-text {
+    margin: 0;
+    color: var(--mute);
+}
+
+.cta-box .btn {
+    min-width: 300px;
+    min-height: 60px;
+}
+
+
+/* ====================================== */
+/* TABLET (1023px and smaller)            */
+/* ====================================== */
+
+@media (max-width: 1023px) {
+
+    /* HERO: photo from edge to edge at the top */
+
+    .hero {
+        padding-top: 0;
+    }
+
+    .hero-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .hero-image {
+        order: -1;
+        margin-left: -40px;
+        margin-right: -40px;
+    }
+
+    .hero-image img {
+        height: 420px;
+        aspect-ratio: auto;
+        border-radius: 0;
+    }
+
+    /* Dark fade at the bottom of the photo */
+    .hero-image::after {
+        content: "";
+
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        height: 45%;
+
+        background: linear-gradient(to bottom, transparent, var(--night));
+    }
+
+    .hero-text {
+        padding-top: 8px;
+    }
+
+    .hero-title {
+        margin-bottom: 16px;
+
+        font-size: 32px;
+        line-height: 1.15;
+    }
+
+    .hero-lead {
+        margin-bottom: 24px;
+        font-size: 16px;
+    }
+
+    .hero-buttons .btn {
+        min-width: 0;
+        min-height: 56px;
+    }
+
+
+    /* CARDS: two in a row */
+
+    .card-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .place-card-image img {
+        aspect-ratio: 2 / 1;
+    }
+
+    .place-card-body {
+        padding: 20px;
+    }
+
+    .place-card-name {
+        font-size: 22px;
+    }
+
+    .place-card-hook {
+        font-size: 16px;
+    }
+
+    .place-card-facts {
+        font-size: 14px;
+    }
+
+
+    /* NIGHT MAP: text, map, list under each other */
+
+    .night-map {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .map-box.big {
+        height: 420px;
+    }
+
+
+    /* NOT SURE WHICH ONE? */
+
+    .cta-box {
+        padding: 32px;
+    }
+
+    .cta-title {
+        font-size: 22px;
+    }
+
+    .cta-box .btn {
+        min-width: 0;
+        min-height: 56px;
+    }
+
+}
+
+
+/* ====================================== */
+/* PHONE (600px and smaller)              */
+/* ====================================== */
+
+@media (max-width: 600px) {
+
+    .hero-image {
+        margin-left: -20px;
+        margin-right: -20px;
+    }
+
+    .hero-image img {
+        height: 300px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .map-box.big {
+        height: 340px;
+    }
+
+    .cta-box {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 28px 20px 20px;
+    }
+
+}
+
+
+/* ====================================== */
+/* REDUCED MOTION                         */
+/* ====================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .place-card {
+        transition: none;
+    }
+
+    .place-card:hover {
+        transform: none;
+    }
+
+}

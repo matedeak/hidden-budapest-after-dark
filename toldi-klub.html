@@ -1,15 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toldi-klub|Hidden Budapest after dark</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+    <meta name="description" content="Toldi Klub: a techno and house club inside a nearly 100-year-old cinema in District V, Budapest.">
 
-    <script src="js/script.js"></script>
+    <title>Toldi Klub – Hidden Budapest after dark</title>
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/place.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/map.js" defer></script>
+</head>
+
+<body class="toldi">
+
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <!-- LOGO -->
+            <a href="index.html" class="logo" aria-label="Hidden Budapest after dark, home">
+                <span class="logo-name">Hidden Budapest</span>
+                <span class="logo-tag">after dark</span>
+            </a>
+
+            <!-- MENU BUTTON (ONLY ON MOBILE) -->
+            <button
+                class="menu-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-nav"
+                aria-label="Open menu"
+            >
+                <span class="menu-line top"></span>
+                <span class="menu-line middle"></span>
+                <span class="menu-line bottom"></span>
+            </button>
+
+            <!-- NAVIGATION -->
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link home">Home</a></li>
+                    <li><a href="turbina.html" class="nav-link turbina">Turbina</a></li>
+                    <li><a href="toldi-klub.html" class="nav-link toldi is-active" aria-current="page">Toldi Klub</a></li>
+                    <li><a href="golya.html" class="nav-link golya">Gólya</a></li>
+                    <li><a href="compare.html" class="nav-link compare"><span>Compare<span class="nav-extra"> the places</span></span></a></li>
+                </ul>
+                <p class="nav-note">3 hidden places · Budapest after dark</p>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="main">
+
+        <div class="container">
+            <a href="index.html#places" class="back-link">← All places</a>
+        </div>
+
+        <!-- PLACE HERO -->
+        <section class="place-hero">
+            <div class="container place-hero-inner">
+
+                <div class="place-hero-text">
+                    <ul class="tag-list" aria-label="Music and mood">
+                        <li class="tag">Neon</li>
+                        <li class="tag">Techno</li>
+                        <li class="tag">Local</li>
+                    </ul>
+
+                    <h1 class="place-title">Toldi Klub</h1>
+                    <p class="place-district">District V</p>
+
+                    <p class="place-lead">
+                        A café and cinema by day, a techno and house club at night, inside a nearly 100-year-old cinema.
+                    </p>
+
+                    <!-- ONLY ON DESKTOP. On mobile these links are further down the page. -->
+                    <div class="place-buttons">
+                        <a href="https://ra.co/events/hu/budapest" class="btn btn-primary" target="_blank" rel="noopener">Line-up on RA ↗</a>
+                        <a href="https://toldiklub.hu" class="btn btn-secondary" target="_blank" rel="noopener">Visit toldiklub.hu ↗</a>
+                    </div>
+                </div>
+
+                <div class="place-hero-image">
+                    <img src="images/toldi-klub.jpg" alt="A DJ seen from behind, facing a packed crowd at Toldi Klub">
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PLACE CONTENT: two columns on desktop, one column on mobile -->
+        <div class="container place-layout">
+
+            <!-- PRACTICAL INFO -->
+            <section class="box box-accent practical" aria-labelledby="practical-title">
+                <h2 class="box-title" id="practical-title">Practical info</h2>
+
+                <dl class="info-list">
+                    <div class="info-row">
+                        <dt><img src="images/icons/icon-ticket.svg" alt="" class="icon"> Entry</dt>
+                        <dd>Depends on the event</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt><img src="images/icons/icon-card.svg" alt="" class="icon"> Pay</dt>
+                        <dd>Card</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt><img src="images/icons/icon-cup.svg" alt="" class="icon"> Café</dt>
+                        <dd>From 10:00</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt><img src="images/icons/icon-moon.svg" alt="" class="icon"> Club</dt>
+                        <dd>23:00–05:00 on event nights</dd>
+                    </div>
+                </dl>
+            </section>
+
+
+            <!-- COMING UP -->
+            <section class="event" aria-labelledby="event-title">
+                <h2 class="block-title" id="event-title">Coming up</h2>
+
+                <article class="event-card">
+                    <div>
+                        <p class="event-date"><time datetime="2026-12-22T23:00">Tue 22 Dec · 23:00</time></p>
+                        <h3 class="event-title">Day 4 Night – Film crew Christmas party</h3>
+                    </div>
+
+                    <a href="https://ra.co/events/hu/budapest" class="btn btn-secondary btn-small" target="_blank" rel="noopener">Line-up on RA ↗</a>
+                </article>
+            </section>
+
+
+            <!-- AT THE DOOR -->
+            <section class="box door" aria-labelledby="door-title">
+                <h2 class="box-title" id="door-title">At the door</h2>
+
+                <ul class="icon-list">
+                    <li><img src="images/icons/icon-check.svg" alt="" class="icon"> Check the line-up and tickets on RA before you go</li>
+                    <li><img src="images/icons/icon-id.svg" alt="" class="icon"> Bring a photo ID</li>
+                    <li><img src="images/icons/icon-card.svg" alt="" class="icon"> Pay by card at the bar</li>
+                    <li><img src="images/icons/icon-moon.svg" alt="" class="icon"> Club nights start at 23:00</li>
+                </ul>
+            </section>
+
+
+            <!-- GETTING THERE AND BACK (THE MAP IS MADE IN js/map.js) -->
+            <section class="travel" aria-labelledby="travel-title">
+                <h2 class="block-title" id="travel-title">Getting there and back</h2>
+
+                <div class="map-box small" data-places="toldi" role="region" aria-label="Map showing where Toldi Klub is">
+                    <p class="map-fallback">The map could not load. Use "Get directions" below.</p>
+                </div>
+
+                <ul class="icon-list">
+                    <li><img src="images/icons/icon-metro.svg" alt="" class="icon"> Metro M3 · Arany János utca, 86 m away</li>
+                    <li><img src="images/icons/icon-pin.svg" alt="" class="icon"> Bajcsy-Zsilinszky út 36–38, District V</li>
+                    <li><img src="images/icons/icon-moon.svg" alt="" class="icon"> Way home: night tram 6 from Nyugati pályaudvar, or a taxi app</li>
+                </ul>
+
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Toldi+Klub+Budapest" class="btn btn-primary" target="_blank" rel="noopener">Get directions ↗</a>
+            </section>
+
+
+            <!-- THE STORY -->
+            <section class="story" aria-labelledby="story-title">
+                <h2 class="block-title" id="story-title">The story</h2>
+
+                <p>
+                    Toldi is a cultural space inside a nearly 100-year-old cinema. By day it is a café that screens films in their original language.
+                </p>
+
+                <p>
+                    At night the cinema turns into a techno and house club with a Kannon sound system and a rotary mixer. Toldi has been a venue for more than ten years.
+                </p>
+            </section>
+
+
+            <!-- INSIDE -->
+            <section class="inside" aria-labelledby="inside-title">
+                <h2 class="block-title" id="inside-title">Inside</h2>
+
+                <div class="gallery one">
+                    <img src="images/toldi-klub.jpg" alt="The club room at Toldi Klub with lights under the ceiling and a crowd below" loading="lazy">
+                </div>
+
+                <a href="https://toldiklub.hu" class="text-link" target="_blank" rel="noopener">More photos on the website ↗</a>
+            </section>
+
+
+            <!-- NEXT PLACE -->
+            <div class="next">
+                <!-- ONLY ON MOBILE -->
+                <a href="https://toldiklub.hu" class="btn btn-secondary visit-button" target="_blank" rel="noopener">Visit toldiklub.hu ↗</a>
+
+                <a href="golya.html" class="next-place golya">
+                    <span class="next-label">Next place</span>
+                    <span class="next-name">Gólya →</span>
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <a href="index.html" class="logo" aria-label="Hidden Budapest after dark, home">
+                    <span class="logo-name">Hidden Budapest</span>
+                    <span class="logo-tag">after dark</span>
+                </a>
+
+                <div>
+                    <h2 class="footer-heading">The places</h2>
+                    <ul class="footer-links">
+                        <li><a href="https://turbinabudapest.hu" target="_blank" rel="noopener">Turbina ↗</a></li>
+                        <li><a href="https://toldiklub.hu" target="_blank" rel="noopener">Toldi Klub ↗</a></li>
+                        <li><a href="https://www.golyaszovetkezet.hu" target="_blank" rel="noopener">Gólya ↗</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="footer-heading">Find events</h2>
+                    <ul class="footer-links">
+                        <li><a href="https://ra.co/events/hu/budapest" target="_blank" rel="noopener">Resident Advisor ↗</a></li>
+                        <li><a href="https://www.facebook.com/golyaszovetkezet" target="_blank" rel="noopener">Gólya on Facebook ↗</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <p class="footer-small">
+                Hidden Budapest after dark · A student project, Business Academy Aarhus 2026<br>
+                Photos: turbinabudapest.hu, toldiklub.hu, golyaszovetkezet.hu
+            </p>
+
+        </div>
+    </footer>
+
 </body>
+</html>

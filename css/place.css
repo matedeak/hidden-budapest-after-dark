@@ -1,0 +1,557 @@
+/* ====================================== */
+/* PLACE.CSS                              */
+/* Styles for the three place pages:      */
+/* turbina.html, toldi-klub.html and      */
+/* golya.html. The class on <body>        */
+/* (turbina, toldi or golya) decides the  */
+/* neon colour of the page.               */
+/* ====================================== */
+
+
+/* ====================================== */
+/* PLACE HERO                             */
+/* Text on the left, photo on the right   */
+/* ====================================== */
+
+.place-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 15fr) minmax(0, 16fr);
+    align-items: center;
+    gap: 40px;
+
+    padding-top: 8px;
+}
+
+.place-hero-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.place-hero-text .tag-list {
+    margin-bottom: 24px;
+}
+
+.place-title {
+    color: var(--accent);
+
+    font-size: 76px;
+    text-transform: uppercase;
+
+    text-shadow: 0 0 28px var(--glow);
+}
+
+.place-district {
+    margin: 8px 0 12px;
+
+    color: var(--accent);
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.place-lead {
+    max-width: 46ch;
+    margin-bottom: 32px;
+
+    font-size: 20px;
+}
+
+.place-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.place-buttons .btn {
+    min-width: 250px;
+    min-height: 60px;
+}
+
+.place-hero-image {
+    position: relative;
+}
+
+.place-hero-image img {
+    width: 100%;
+    aspect-ratio: 32 / 23;
+    object-fit: cover;
+
+    border-radius: 16px;
+}
+
+
+/* ====================================== */
+/* PLACE CONTENT - TWO COLUMNS            */
+/* Each box gets a name (grid-area), and  */
+/* grid-template-areas places the names   */
+/* in two columns, like in the hi-fi.     */
+/* ====================================== */
+
+.place-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 15fr) minmax(0, 16fr);
+    grid-template-areas:
+        "practical event"
+        "door      travel"
+        "story     inside"
+        ".         next";
+    align-items: start;
+    gap: 64px 40px;
+
+    padding-top: 72px;
+    padding-bottom: 96px;
+}
+
+.practical {
+    grid-area: practical;
+}
+
+.event {
+    grid-area: event;
+}
+
+.door {
+    grid-area: door;
+}
+
+.travel {
+    grid-area: travel;
+}
+
+.story {
+    grid-area: story;
+}
+
+.inside {
+    grid-area: inside;
+}
+
+.next {
+    grid-area: next;
+}
+
+.block-title {
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+
+/* ====================================== */
+/* BOXES (PRACTICAL INFO, AT THE DOOR)    */
+/* ====================================== */
+
+.box {
+    padding: 26px 24px;
+
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.box-accent {
+    border: 1.5px solid var(--border);
+}
+
+.box-title {
+    margin-bottom: 14px;
+    font-size: 22px;
+}
+
+
+/* PRACTICAL INFO ROWS: label on the left, value on the right */
+
+.info-list {
+    margin: 0;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 122px 1fr;
+    gap: 12px;
+
+    padding: 9px 0;
+}
+
+.info-row dt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--mute);
+}
+
+.info-row dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+
+/* LISTS WITH AN ICON IN FRONT */
+
+.icon-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.icon-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 9px 0;
+}
+
+.icon-list .icon {
+    margin-top: 3px;
+}
+
+
+/* ====================================== */
+/* COMING UP                              */
+/* ====================================== */
+
+.event-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    padding: 28px;
+
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+}
+
+.event-date {
+    margin-bottom: 6px;
+
+    color: var(--accent);
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.event-title {
+    font-size: 22px;
+}
+
+.event-card .btn {
+    flex-shrink: 0;
+    min-width: 220px;
+    min-height: 56px;
+}
+
+
+/* ====================================== */
+/* GETTING THERE AND BACK                 */
+/* ====================================== */
+
+.map-box.small {
+    height: 280px;
+    margin-bottom: 12px;
+}
+
+.travel .icon-list {
+    margin-bottom: 20px;
+}
+
+.travel .btn {
+    min-width: 260px;
+    min-height: 60px;
+}
+
+
+/* ====================================== */
+/* THE STORY                              */
+/* ====================================== */
+
+.story p {
+    max-width: 65ch;
+    line-height: 1.7;
+}
+
+
+/* ====================================== */
+/* INSIDE - PHOTO GALLERY                 */
+/* ====================================== */
+
+.gallery {
+    display: grid;
+    gap: 12px;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+
+    border-radius: 16px;
+}
+
+/* Three photos: one big on top, two small below */
+.gallery.three {
+    grid-template-columns: 1fr 1fr;
+}
+
+.gallery.three img {
+    aspect-ratio: 4 / 3;
+}
+
+.gallery.three img:first-child {
+    grid-column: span 2;
+    aspect-ratio: 16 / 9;
+}
+
+.inside .text-link {
+    margin-top: 8px;
+}
+
+
+/* ====================================== */
+/* NEXT PLACE                             */
+/* ====================================== */
+
+.next {
+    display: grid;
+    gap: 24px;
+
+    margin-top: -32px;
+}
+
+/* The website button is in the hero on desktop */
+.visit-button {
+    display: none;
+}
+
+.next-place {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 24px 28px;
+
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    box-shadow: 0 0 24px var(--glow);
+
+    text-decoration: none;
+
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.next-place:hover {
+    box-shadow: 0 0 40px var(--glow);
+    transform: translateY(-4px);
+}
+
+.next-label {
+    color: var(--mute);
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.next-name {
+    color: var(--accent);
+
+    font-family: "Unbounded", sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+
+    text-shadow: 0 0 20px var(--glow);
+}
+
+
+/* ====================================== */
+/* TABLET (1023px and smaller)            */
+/* ====================================== */
+
+@media (max-width: 1023px) {
+
+    /* HERO: photo from edge to edge at the top */
+
+    .place-hero-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .place-hero-image {
+        order: -1;
+        margin-left: -40px;
+        margin-right: -40px;
+    }
+
+    .place-hero-image img {
+        height: 380px;
+        aspect-ratio: auto;
+        border-radius: 0;
+    }
+
+    /* Dark fade at the bottom of the photo */
+    .place-hero-image::after {
+        content: "";
+
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        height: 55%;
+
+        background: linear-gradient(to bottom, transparent, var(--night));
+    }
+
+    /* The name moves up into the fade */
+    .place-hero-text {
+        position: relative;
+        margin-top: -36px;
+    }
+
+    /* Tags go under the description on mobile */
+    .place-hero-text .tag-list {
+        order: 1;
+        margin: 4px 0 0;
+    }
+
+    .place-title {
+        font-size: 34px;
+    }
+
+    .place-district {
+        margin: 6px 0 12px;
+        font-size: 13px;
+    }
+
+    .place-lead {
+        margin-bottom: 16px;
+        font-size: 16px;
+    }
+
+    .place-buttons {
+        display: none;
+    }
+
+
+    /* CONTENT: one column in the order of the HTML */
+
+    .place-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+
+        padding-top: 32px;
+        padding-bottom: 64px;
+    }
+
+    .block-title {
+        margin-bottom: 16px;
+        font-size: 22px;
+    }
+
+    .box {
+        padding: 22px 20px;
+    }
+
+    .box-title {
+        font-size: 20px;
+    }
+
+    .info-row {
+        grid-template-columns: 92px 1fr;
+        padding: 7px 0;
+    }
+
+    .icon-list li {
+        padding: 7px 0;
+    }
+
+    .event-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+
+        padding: 22px 20px;
+    }
+
+    .event-title {
+        font-size: 18px;
+    }
+
+    .event-card .btn {
+        min-width: 0;
+        min-height: 48px;
+    }
+
+    .travel .btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 56px;
+    }
+
+    .next {
+        margin-top: 0;
+    }
+
+    .visit-button {
+        display: flex;
+    }
+
+    .next-place {
+        padding: 22px 24px;
+    }
+
+    .next-name {
+        font-size: 26px;
+    }
+
+}
+
+
+/* ====================================== */
+/* PHONE (600px and smaller)              */
+/* ====================================== */
+
+@media (max-width: 600px) {
+
+    .place-hero-image {
+        margin-left: -20px;
+        margin-right: -20px;
+    }
+
+    .place-hero-image img {
+        height: 260px;
+    }
+
+    .map-box.small {
+        height: 240px;
+    }
+
+}
+
+
+/* ====================================== */
+/* REDUCED MOTION                         */
+/* ====================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .next-place {
+        transition: none;
+    }
+
+    .next-place:hover {
+        transform: none;
+    }
+
+}

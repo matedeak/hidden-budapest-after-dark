@@ -1,0 +1,277 @@
+/* ====================================== */
+/* COMPARE.CSS                            */
+/* Styles for compare.html. The filter    */
+/* buttons work with js/compare.js.       */
+/* ====================================== */
+
+
+.compare-section {
+    padding-top: 16px;
+    padding-bottom: 100px;
+}
+
+.page-title {
+    margin-bottom: 12px;
+    font-size: 48px;
+}
+
+.page-intro {
+    max-width: 50ch;
+    font-size: 20px;
+}
+
+
+/* ====================================== */
+/* FILTER BUTTONS                         */
+/* ====================================== */
+
+.filters {
+    margin: 24px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.filters-legend {
+    margin-bottom: 12px;
+    padding: 0;
+
+    color: var(--mute);
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-chip {
+    min-height: 48px;
+    padding: 0 18px;
+
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--text);
+    border-radius: 999px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-chip:hover {
+    border-color: var(--pink);
+}
+
+/* ACTIVE FILTER: pink with a check mark */
+
+.filter-chip.is-active {
+    background: var(--pink);
+    color: var(--night);
+    border-color: var(--pink);
+    box-shadow: 0 0 20px rgba(255, 46, 136, 0.55);
+}
+
+.filter-chip.is-active::before {
+    content: "✓ ";
+}
+
+
+/* RESULT TEXT AND CLEAR BUTTON */
+
+.filter-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    min-height: 48px;
+    margin: 12px 0 16px;
+}
+
+.result-text {
+    margin: 0;
+}
+
+.clear-button {
+    min-height: 48px;
+    padding: 0 4px;
+
+    background: none;
+    color: var(--pink);
+    border: none;
+
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.clear-button:hover {
+    text-decoration: underline;
+}
+
+
+/* ====================================== */
+/* PLACE CARDS                            */
+/* ====================================== */
+
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.compare-card {
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 24px 24px;
+
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 20px;
+
+    transition: opacity 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+/* A place that matches the filters glows */
+.compare-card.is-match {
+    border-color: var(--accent);
+    box-shadow: 0 0 24px var(--glow);
+}
+
+/* A place that does not match fades out */
+.compare-card.is-dimmed {
+    opacity: 0.4;
+}
+
+.compare-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 12px;
+}
+
+.compare-name {
+    color: var(--accent);
+    font-size: 24px;
+
+    text-shadow: 0 0 18px var(--glow);
+}
+
+/* "Matches" or "No techno" label */
+.compare-badge {
+    margin: 0;
+    padding: 3px 12px;
+
+    color: var(--mute);
+    border: 1.5px solid var(--mute);
+    border-radius: 999px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.compare-card.is-match .compare-badge {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+
+/* ROWS: label on the left, value on the right */
+
+.info-list {
+    margin: 0 0 20px;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 12px;
+
+    padding: 7px 0;
+}
+
+.info-row dt {
+    color: var(--mute);
+}
+
+.info-row dd {
+    margin: 0;
+
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* The button always sits at the bottom of the card */
+.compare-card .btn {
+    margin-top: auto;
+}
+
+.filter-tip {
+    margin: 24px 0 0;
+
+    color: var(--mute);
+    font-size: 14px;
+}
+
+
+/* ====================================== */
+/* TABLET (1023px and smaller)            */
+/* ====================================== */
+
+@media (max-width: 1023px) {
+
+    .compare-section {
+        padding-top: 8px;
+        padding-bottom: 64px;
+    }
+
+    .page-title {
+        font-size: 28px;
+    }
+
+    .page-intro {
+        font-size: 17px;
+    }
+
+    .filter-status {
+        justify-content: space-between;
+    }
+
+    .compare-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .compare-card {
+        padding: 22px 20px 20px;
+    }
+
+}
+
+
+/* ====================================== */
+/* REDUCED MOTION                         */
+/* ====================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .filter-chip,
+    .compare-card {
+        transition: none;
+    }
+
+}

@@ -1,0 +1,808 @@
+/* Fonts from the style tile: Unbounded for headings, Inter for text */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap");
+
+/* ====================================== */
+/* STYLE.CSS                              */
+/* Shared styles for every page:          */
+/* colours, header, menu, buttons, maps   */
+/* and footer.                            */
+/*                                        */
+/* Desktop first, like our kiosk project: */
+/* the normal styles are for desktop, and */
+/* the media queries at the bottom change */
+/* them for tablets (max-width: 1023px)   */
+/* and phones (max-width: 600px).         */
+/* ====================================== */
+
+
+/* ====================================== */
+/* VARIABLES                              */
+/* ====================================== */
+
+:root {
+    --night: #0B0B12;
+    --deep: #07070C;
+    --card: #15151F;
+    --card-light: #1E1E2C;
+    --line: #2A2A3A;
+
+    --text: #F5F5F7;
+    --mute: #9A9AB0;
+
+    --pink: #FF2E88;
+    --cyan: #00F0FF;
+    --violet: #A78BFA;
+}
+
+
+/* ====================================== */
+/* PLACE COLOURS                          */
+/* Every place has its own neon colour.   */
+/* The class (turbina, toldi or golya)    */
+/* sets the colour for everything inside. */
+/* ====================================== */
+
+.turbina {
+    --accent: #00F0FF;
+    --border: rgba(0, 240, 255, 0.55);
+    --glow: rgba(0, 240, 255, 0.45);
+}
+
+.toldi {
+    --accent: #FF2E88;
+    --border: rgba(255, 46, 136, 0.6);
+    --glow: rgba(255, 46, 136, 0.5);
+}
+
+.golya {
+    --accent: #A78BFA;
+    --border: rgba(139, 92, 246, 0.7);
+    --glow: rgba(139, 92, 246, 0.55);
+}
+
+
+/* ====================================== */
+/* RESET                                  */
+/* ====================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    /* jump links stop below the sticky header */
+    scroll-padding-top: 96px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    background: var(--night);
+    color: var(--text);
+
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+
+    font-family: "Unbounded", sans-serif;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+/* Keyboard focus */
+:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+
+/* ====================================== */
+/* SKIP LINK                              */
+/* Only visible when you press Tab        */
+/* ====================================== */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 100;
+
+    padding: 12px 16px;
+
+    background: var(--pink);
+    color: var(--night);
+    border-radius: 8px;
+
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 8px;
+}
+
+
+/* ====================================== */
+/* LAYOUT                                 */
+/* ====================================== */
+
+.container {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding-left: 80px;
+    padding-right: 80px;
+}
+
+.section {
+    padding-top: 100px;
+}
+
+.last-section {
+    padding-bottom: 100px;
+}
+
+.section-title {
+    margin-bottom: 8px;
+    font-size: 40px;
+}
+
+.section-intro {
+    max-width: 60ch;
+    margin-bottom: 32px;
+    color: var(--mute);
+}
+
+.eyebrow {
+    margin-bottom: 12px;
+
+    color: var(--pink);
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+
+/* ====================================== */
+/* BUTTONS                                */
+/* ====================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 56px;
+    padding: 12px 28px;
+
+    border: 2px solid transparent;
+    border-radius: 12px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* PINK BUTTON */
+
+.btn-primary {
+    background: var(--pink);
+    color: var(--night);
+    box-shadow: 0 0 24px rgba(255, 46, 136, 0.45);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 36px rgba(255, 46, 136, 0.75);
+    transform: translateY(-2px);
+}
+
+/* OUTLINE BUTTON */
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--text);
+}
+
+.btn-secondary:hover {
+    color: var(--pink);
+    border-color: var(--pink);
+}
+
+.btn-small {
+    min-height: 48px;
+    padding: 10px 24px;
+    font-size: 15px;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+
+/* ====================================== */
+/* TAGS AND LINKS                         */
+/* ====================================== */
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag {
+    padding: 6px 16px;
+
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+
+    color: var(--pink);
+
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 8px;
+
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--pink);
+}
+
+
+/* ====================================== */
+/* HEADER                                 */
+/* ====================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    background: rgba(11, 11, 18, 0.96);
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 88px;
+}
+
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: 48px;
+    text-decoration: none;
+}
+
+.logo-name {
+    font-family: "Unbounded", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.logo-tag {
+    color: var(--pink);
+
+    font-family: "Unbounded", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    text-shadow: 0 0 12px rgba(255, 46, 136, 0.5);
+}
+
+
+/* MENU BUTTON - hidden on desktop */
+
+.menu-button {
+    display: none;
+}
+
+
+/* NAVIGATION - links in a row on desktop */
+
+.nav-list {
+    display: flex;
+    gap: 36px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    color: var(--pink);
+}
+
+/* The page you are on is pink */
+.nav-link.is-active {
+    color: var(--pink);
+}
+
+/* Pink line under the page you are on */
+.nav-link.is-active::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+
+    height: 2px;
+
+    background: var(--pink);
+    border-radius: 2px;
+}
+
+/* Only used in the mobile menu */
+.nav-extra,
+.nav-note {
+    display: none;
+}
+
+
+/* ====================================== */
+/* MAPS (made with Leaflet in js/map.js)  */
+/* ====================================== */
+
+.map-box {
+    position: relative;
+    z-index: 0; /* keeps the map below the sticky header */
+
+    overflow: hidden;
+
+    background: #0F0F18;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+/* Only shown if the map cannot load */
+.map-fallback {
+    margin: 0;
+    padding: 20px;
+    color: var(--mute);
+}
+
+/* The map tiles from OpenStreetMap are light.
+   This filter turns them into a dark night map. */
+.map-box .leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(85%) saturate(60%);
+}
+
+.map-box.leaflet-container {
+    background: #0F0F18;
+    font-family: "Inter", sans-serif;
+}
+
+/* + and - buttons */
+.map-box .leaflet-bar {
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.map-box .leaflet-bar a {
+    background: var(--card);
+    color: var(--text);
+    border-bottom-color: var(--line);
+}
+
+/* Credit line in the corner */
+.map-box .leaflet-control-attribution {
+    background: rgba(11, 11, 18, 0.8);
+    color: var(--mute);
+}
+
+.map-box .leaflet-control-attribution a {
+    color: var(--text);
+}
+
+/* Neon pins */
+.map-pin {
+    filter: drop-shadow(0 0 6px var(--accent));
+}
+
+/* Name labels next to the pins */
+.map-box .map-label {
+    padding: 3px 10px;
+
+    background: rgba(11, 11, 18, 0.9);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    box-shadow: none;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Hide the small arrow of the label */
+.map-box .map-label::before {
+    display: none;
+}
+
+
+/* ====================================== */
+/* FOOTER                                 */
+/* ====================================== */
+
+.site-footer {
+    padding-top: 40px;
+    padding-bottom: 32px;
+
+    background: var(--deep);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.footer-heading {
+    margin-bottom: 4px;
+
+    color: var(--mute);
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--pink);
+}
+
+.footer-small {
+    margin: 80px 0 0;
+
+    color: var(--mute);
+    font-size: 12px;
+}
+
+
+/* ====================================== */
+/* TABLET (1023px and smaller)            */
+/* ====================================== */
+
+@media (max-width: 1023px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .container {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .section {
+        padding-top: 56px;
+    }
+
+    .last-section {
+        padding-bottom: 72px;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .section-intro {
+        margin-bottom: 24px;
+    }
+
+
+    /* HEADER */
+
+    .header-inner {
+        height: 64px;
+    }
+
+    .logo-name {
+        font-size: 14px;
+    }
+
+    .logo-tag {
+        font-size: 12px;
+    }
+
+
+    /* MENU BUTTON - three lines */
+
+    .menu-button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+
+        width: 48px;
+        height: 48px;
+        padding: 0;
+
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+
+        cursor: pointer;
+    }
+
+    .menu-line {
+        display: block;
+
+        width: 22px;
+        height: 2px;
+
+        background: var(--text);
+        border-radius: 2px;
+
+        transition: transform 0.25s, opacity 0.25s;
+    }
+
+    /* When the menu is open, the lines turn into an X */
+    .site-header.is-open .menu-line.top {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .site-header.is-open .menu-line.middle {
+        opacity: 0;
+    }
+
+    .site-header.is-open .menu-line.bottom {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+
+    /* MOBILE MENU - hidden until the button is pressed */
+
+    .site-nav {
+        display: none;
+
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        flex-direction: column;
+        justify-content: space-between;
+
+        padding: 32px 16px 24px;
+        overflow-y: auto;
+
+        background: var(--night);
+    }
+
+    .site-header.is-open .site-nav {
+        display: flex;
+    }
+
+    /* The page behind the menu does not scroll */
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    .nav-list {
+        display: block;
+    }
+
+    .nav-link {
+        gap: 16px;
+
+        min-height: 68px;
+        margin-bottom: 8px;
+        padding: 0 20px;
+
+        border-radius: 16px;
+
+        font-family: "Unbounded", sans-serif;
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    /* Coloured dot in front of every link */
+    .nav-link::before {
+        content: "";
+
+        width: 10px;
+        height: 10px;
+
+        background: var(--pink);
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--pink);
+    }
+
+    .nav-link.turbina::before,
+    .nav-link.toldi::before,
+    .nav-link.golya::before {
+        background: var(--accent);
+        box-shadow: 0 0 10px var(--accent);
+    }
+
+    .nav-link.compare::before {
+        background: var(--text);
+        box-shadow: none;
+    }
+
+    /* The page you are on: grey box and pink bar */
+    .nav-link.is-active {
+        background: var(--card-light);
+        text-shadow: 0 0 16px rgba(255, 46, 136, 0.6);
+    }
+
+    .nav-link.is-active::after {
+        top: 14px;
+        bottom: 14px;
+        right: auto;
+
+        width: 4px;
+        height: auto;
+    }
+
+    .nav-extra {
+        display: inline;
+    }
+
+    .nav-note {
+        display: block;
+
+        margin: 0;
+        padding: 0 4px;
+
+        color: var(--mute);
+        font-size: 14px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-small {
+        margin-top: 32px;
+    }
+
+}
+
+
+/* ====================================== */
+/* PHONE (600px and smaller)              */
+/* ====================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ====================================== */
+/* REDUCED MOTION                         */
+/* ====================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn,
+    .menu-line {
+        transition: none;
+    }
+
+    .btn-primary:hover {
+        transform: none;
+    }
+
+}
