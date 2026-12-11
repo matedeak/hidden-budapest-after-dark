@@ -188,24 +188,20 @@
 }
 
 
-/* LISTS WITH AN ICON IN FRONT */
+/* PRACTICAL LISTS */
 
-.icon-list {
+.tips-list {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.icon-list li {
+.tips-list li {
     display: flex;
     align-items: flex-start;
     gap: 14px;
 
     padding: 9px 0;
-}
-
-.icon-list .icon {
-    margin-top: 3px;
 }
 
 
@@ -257,7 +253,7 @@
     margin-bottom: 12px;
 }
 
-.travel .icon-list {
+.travel .tips-list {
     margin-bottom: 20px;
 }
 
@@ -472,7 +468,7 @@
         padding: 7px 0;
     }
 
-    .icon-list li {
+    .tips-list li {
         padding: 7px 0;
     }
 
