@@ -7,10 +7,9 @@
 /* colours, header, menu, buttons, maps   */
 /* and footer.                            */
 /*                                        */
-/* Desktop first, like our kiosk project: */
-/* the normal styles are for desktop, and */
-/* the media queries at the bottom change */
-/* them for tablets (max-width: 1023px)   */
+/* Desktop first, and the media queries   */
+/* at the bottom change them for          */
+/* tablets (max-width: 1023px)            */
 /* and phones (max-width: 600px).         */
 /* ====================================== */
 
@@ -37,9 +36,6 @@
 
 /* ====================================== */
 /* PLACE COLOURS                          */
-/* Every place has its own neon colour.   */
-/* The class (turbina, toldi or golya)    */
-/* sets the colour for everything inside. */
 /* ====================================== */
 
 .turbina {
@@ -121,7 +117,6 @@ a {
 
 /* ====================================== */
 /* SKIP LINK                              */
-/* Only visible when you press Tab        */
 /* ====================================== */
 
 .skip-link {
@@ -442,8 +437,8 @@ a {
     color: var(--mute);
 }
 
-/* The map tiles from OpenStreetMap are light.
-   This filter turns them into a dark night map. */
+/* The map tiles from OpenStreetMap are light, so we need to use
+   this filter, that turns them into a dark night map. */
 .map-box .leaflet-tile-pane {
     filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(85%) saturate(60%);
 }

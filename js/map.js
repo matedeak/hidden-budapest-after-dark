@@ -1,13 +1,11 @@
 
 // ==================================
 // MAP.JS
-// Makes the real maps on the frontpage
-// and the place pages with Leaflet
-// (leafletjs.com). The map tiles come
-// from OpenStreetMap.
+
+// Makes the real maps on the frontpage and the place pages with Leaflet
+// (leafletjs.com). The map tiles come from OpenStreetMap.
 //
-// Leaflet is loaded in the <head> from
-// unpkg.com.
+// Leaflet is loaded in the <head> from unpkg.com.
 // ==================================
 
 document.addEventListener("DOMContentLoaded", () => {

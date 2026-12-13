@@ -59,9 +59,7 @@
 
 
 /* ====================================== */
-/* PLACE CARDS                            */
-/* Three cards in a row. The whole card   */
-/* is one link to the place page.         */
+/* PLACE CARDS                            */   
 /* ====================================== */
 
 .card-grid {
@@ -188,8 +186,6 @@
 
 /* ====================================== */
 /* NIGHT MAP                              */
-/* Desktop: text and list on the left,    */
-/* map on the right                       */
 /* ====================================== */
 
 .night-map {

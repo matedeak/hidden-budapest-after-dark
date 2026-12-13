@@ -1,8 +1,7 @@
 
 // ==================================
 // SCRIPT.JS
-// Used on every page: opens and closes
-// the mobile menu.
+// Used on every page: opens and closesthe mobile menu.
 // ==================================
 
 document.addEventListener("DOMContentLoaded", () => {

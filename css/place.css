@@ -2,15 +2,12 @@
 /* PLACE.CSS                              */
 /* Styles for the three place pages:      */
 /* turbina.html, toldi-klub.html and      */
-/* golya.html. The class on <body>        */
-/* (turbina, toldi or golya) decides the  */
-/* neon colour of the page.               */
+/* golya.html.                            */
 /* ====================================== */
 
 
 /* ====================================== */
 /* PLACE HERO                             */
-/* Text on the left, photo on the right   */
 /* ====================================== */
 
 .place-hero-inner {
@@ -84,9 +81,6 @@
 
 /* ====================================== */
 /* PLACE CONTENT - TWO COLUMNS            */
-/* Each box gets a name (grid-area), and  */
-/* grid-template-areas places the names   */
-/* in two columns, like in the hi-fi.     */
 /* ====================================== */
 
 .place-layout {

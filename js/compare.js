@@ -2,8 +2,6 @@
 // ==================================
 // COMPARE.JS
 // The filter buttons on compare.html.
-// Works like the station filters on the
-// Course Map page of our kiosk project.
 // ==================================
 
 document.addEventListener("DOMContentLoaded", () => {
