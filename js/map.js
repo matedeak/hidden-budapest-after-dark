@@ -7,8 +7,7 @@
 // from OpenStreetMap.
 //
 // Leaflet is loaded in the <head> from
-// unpkg.com, like we loaded PocketBase
-// in our kiosk project.
+// unpkg.com.
 // ==================================
 
 document.addEventListener("DOMContentLoaded", () => {
